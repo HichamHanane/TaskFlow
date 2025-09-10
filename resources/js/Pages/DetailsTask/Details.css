@@ -1,0 +1,171 @@
+/* Modal Backdrop */
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(33, 37, 41, 0.7);
+    /* Darker, more solid overlay */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* Modal Container */
+.modal-container {
+    background-color: #f7f9fc;
+    /* Off-white background */
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    width: 90%;
+    max-width: 550px;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transform: scale(1);
+    transition: transform 0.3s ease-out;
+}
+
+/* Modal Header */
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 25px;
+    border-bottom: 1px solid #e0e6ed;
+    background-color: #fff;
+}
+
+.modal-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #2c3e50;
+    margin: 0;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #7f8c8d;
+    transition: color 0.2s;
+}
+
+.close-btn:hover {
+    color: #2c3e50;
+}
+
+/* Modal Body */
+.modal-body {
+    padding: 25px;
+    flex-grow: 1;
+    overflow-y: auto;
+}
+
+.detail-group {
+    margin-bottom: 20px;
+}
+
+.detail-label {
+    font-size: 0.9rem;
+    color: #7f8c8d;
+    /* Muted gray for labels */
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.detail-text {
+    font-size: 1rem;
+    color: #34495e;
+    /* Darker color for main text */
+    line-height: 1.6;
+    margin: 0;
+}
+.description{
+    height: 100px;
+    overflow-y: scroll;
+}
+.detail-text.description {
+    white-space: pre-wrap;
+    /* Preserve line breaks from input */
+}
+
+/* Status Tags */
+.status-tag {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: capitalize;
+    border: 1px solid #3498db;
+    /* More elegant than uppercase */
+    /* color: #fff; */
+}
+
+.status-todo {
+    background-color: #3498db;
+    /* A vibrant blue */
+}
+
+.status-inprogress {
+    background-color: #f1c40f;
+    /* A sharp yellow */
+    color: #333;
+}
+
+.status-done {
+    background-color: #2ecc71;
+    /* A calm green */
+}
+
+/* Meta Info Layout */
+.meta-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #e0e6ed;
+    /* A subtle separator */
+}
+
+/* Responsive adjustments */
+@media (max-width: 500px) {
+    .modal-container {
+        width: 95%;
+    }
+
+    .modal-header {
+        padding: 15px 20px;
+    }
+
+    .modal-title {
+        font-size: 1.3rem;
+    }
+
+    .modal-body {
+        padding: 20px;
+    }
+
+    .meta-info {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+}

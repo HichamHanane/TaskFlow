@@ -1,0 +1,158 @@
+.form-container {
+    /* font-family: 'Poppins', sans-serif; */
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.form-card {
+    background: #fff;
+    padding: 25px;
+    /* Réduit le padding de la carte */
+    border-radius: 15px;
+    /* Coins un peu moins arrondis */
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    /* Ombre légèrement plus petite */
+    width: 100%;
+    max-width: 380px;
+    /* Réduit la largeur maximale de la carte */
+    box-sizing: border-box;
+    animation: fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h2 {
+    /* Taille de police du titre */
+}
+
+.input-group {
+    margin-bottom: 15px;
+    /* Réduit l'espace entre les champs */
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 6px;
+    /* Réduit la marge en bas du label */
+    color: #555;
+    font-weight: 600;
+    font-size: 13px;
+    /* Taille de police des labels */
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px;
+    /* Réduit le padding des inputs */
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    /* Coins un peu moins arrondis */
+    font-size: 14px;
+    /* Taille de police des inputs */
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.2);
+    /* Ombre légèrement plus petite */
+}
+
+.input-group textarea {
+    width: 100%;
+    padding: 12px;
+    /* Réduit le padding des inputs */
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    /* Coins un peu moins arrondis */
+    font-size: 14px;
+    /* Taille de police des inputs */
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+}
+
+textarea:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.2);
+    /* Ombre légèrement plus petite */
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 12px;
+    /* Réduit le padding du bouton */
+    border: none;
+    border-radius: 8px;
+    /* Coins un peu moins arrondis */
+    font-size: 15px;
+    /* Taille de police du bouton */
+    font-weight: 600;
+    color: #fff;
+    background: linear-gradient(45deg, #007bff, #0056b3);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 3px 12px rgba(0, 123, 255, 0.3);
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    /* Effet de survol moins prononcé */
+    box-shadow: 0 4px 15px rgba(0, 123, 255, 0.4);
+    background: linear-gradient(45deg, #0056b3, #007bff);
+}
+
+.error-message {
+    color: #d9534f;
+    /* Un rouge subtil pour les erreurs */
+    font-size: 12px;
+    margin-top: 5px;
+    animation: fadeInError 0.3s ease-in-out;
+}
+
+@keyframes fadeInError {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.form_header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.form_header h2 {
+    text-align: center;
+    color: #333;
+    font-weight: 700;
+    font-size: 1.2rem;
+
+}
+
+.close-btn-form {
+    cursor: pointer;
+    font-size: 1.5rem;
+}
