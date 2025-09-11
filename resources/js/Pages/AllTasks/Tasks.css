@@ -280,3 +280,90 @@
         font-size: 13px;
     }
 }
+
+/* Styles pour la vue en mode carte */
+.tasks-cards-container {
+    display: grid;
+    gap: 20px;
+    padding: 20px;
+}
+
+.task-card {
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    border: 1px solid #e5e7eb;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.task-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #111827;
+}
+
+.task-description {
+    font-size: 0.9rem;
+    color: #6b7280;
+    margin-bottom: 10px;
+}
+
+.card-details {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.detail-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.875rem;
+    color: #4b5563;
+}
+
+.detail-item strong {
+    color: #111827;
+    flex-shrink: 0;
+    margin-right: 10px;
+}
+
+.status-container, .assignee-container {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.no-tasks-found {
+    text-align: center;
+    margin-top: 50px;
+    font-size: 1.2rem;
+    color: #6b7280;
+}
+
+/* Modifier les media queries existantes pour ne cacher que les colonnes nécessaires */
+@media (max-width: 768px) {
+    .users-table-container {
+        display: none; /* Cache le tableau sur les petits écrans */
+    }
+    
+    .users-table-container-mobile {
+        display: block; /* Affiche les cartes */
+    }
+}
+@media (min-width: 769px) {
+    .tasks-cards-container {
+        display: none; /* Cache les cartes sur les grands écrans */
+    }
+}

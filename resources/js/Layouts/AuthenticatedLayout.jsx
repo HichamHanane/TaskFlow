@@ -26,7 +26,7 @@ export default function Authenticated({ user, header, children, roles }) {
                                 </NavLink>
                             </div>
 
-                            
+
 
                             {roles && roles?.includes('admin') && (
                                 <>
@@ -125,6 +125,34 @@ export default function Authenticated({ user, header, children, roles }) {
                             Dashboard
                         </ResponsiveNavLink>
                     </div>
+                    {
+                        roles && roles?.includes('user') && (
+                            <div className="pt-2 pb-3 space-y-1">
+                                <ResponsiveNavLink href={route('tasks.index')} active={route().current('tasks.index')}>
+                                    My tasks
+                                </ResponsiveNavLink>
+                            </div>
+                        )
+                    }
+
+                    {
+                        roles && roles?.includes('admin') && (
+                            <>
+                                <div className="pt-2 pb-3 space-y-1">
+                                    <ResponsiveNavLink href={route('users.index')} active={route().current('users.index')}>
+                                        Users
+                                    </ResponsiveNavLink>
+                                </div>
+                                <div className="pt-2 pb-3 space-y-1">
+                                    <ResponsiveNavLink href={route('all-tasks')} active={route().current('all-tasks')}>
+                                        Tasks
+                                    </ResponsiveNavLink>
+                                </div>
+                            </>
+                        )
+                    }
+
+
 
                     <div className="pt-4 pb-1 border-t border-gray-200">
                         <div className="px-4">

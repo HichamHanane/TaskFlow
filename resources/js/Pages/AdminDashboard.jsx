@@ -1,6 +1,7 @@
 import React from 'react';
 import { Chart as ChartJS, ArcElement, Tooltip, Legend } from 'chart.js';
 import { Doughnut } from 'react-chartjs-2';
+import { FaUsers, FaTasks } from 'react-icons/fa';
 
 ChartJS.register(ArcElement, Tooltip, Legend);
 
@@ -32,13 +33,26 @@ function AdminDashboard({ stats, latestTasks }) {
 
             {/* Stats Cards */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6 mb-6">
-                <div className="bg-blue-100 border-l-4 border-blue-500 text-blue-700 p-4 rounded-lg shadow">
-                    <div className="font-bold text-lg">Total Users</div>
-                    <p className="text-3xl font-semibold">{stats.users}</p>
+                {/* Users Card */}
+                <div className="bg-white p-6 rounded-2xl border-l-4 border-blue-500 shadow-lg transition-transform duration-300 hover:scale-105">
+                    <div className="flex flex-col items-start">
+                        <div className="text-blue-500 mb-3">
+                            <FaUsers size={40} />
+                        </div>
+                        <div className="text-4xl font-extrabold text-blue-800">{stats.users}</div>
+                        <div className="text-gray-600 text-base font-medium mt-1">Total Users</div>
+                    </div>
                 </div>
-                <div className="bg-green-100 border-l-4 border-green-500 text-green-700 p-4 rounded-lg shadow">
-                    <div className="font-bold text-lg">Total Tasks</div>
-                    <p className="text-3xl font-semibold">{stats.tasks}</p>
+
+                {/* Tasks Card */}
+                <div className="bg-white p-6 rounded-2xl border-l-4 border-green-500 shadow-lg transition-transform duration-300 hover:scale-105">
+                    <div className="flex flex-col items-start">
+                        <div className="text-green-500 mb-3">
+                            <FaTasks size={40} />
+                        </div>
+                        <div className="text-4xl font-extrabold text-green-800">{stats.tasks}</div>
+                        <div className="text-gray-600 text-base font-medium mt-1">Total Tasks</div>
+                    </div>
                 </div>
             </div>
 
@@ -70,11 +84,10 @@ function AdminDashboard({ stats, latestTasks }) {
                                     <tr key={task.id}>
                                         <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">{task.title}</td>
                                         <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                                            <span className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${
-                                                task?.status === 'done' ? 'bg-green-100 text-green-800' :
-                                                task?.status === 'doing' ? 'bg-yellow-100 text-yellow-800' :
-                                                'bg-blue-100 text-blue-800'
-                                            }`}>
+                                            <span className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${task?.status === 'done' ? 'bg-green-100 text-green-800' :
+                                                    task?.status === 'doing' ? 'bg-yellow-100 text-yellow-800' :
+                                                        'bg-blue-100 text-blue-800'
+                                                }`}>
                                                 {task?.status}
                                             </span>
                                         </td>

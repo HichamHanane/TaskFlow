@@ -50,7 +50,8 @@ Route::get('/dashboard', function (Request $request) {
         $stats['todo'] = $userTasks->where('status', 'to do')->count();
         $stats['doing'] = $userTasks->where('status', 'doing')->count();
         $stats['done'] = $userTasks->where('status', 'done')->count();
-    } elseif ($user->hasRole('admin')) {
+    } 
+    elseif ($user->hasRole('admin')) {
         $stats['users'] = User::count();
         $stats['tasks'] = Task::count();
         $stats['todo'] = Task::where('status', 'to do')->count();
